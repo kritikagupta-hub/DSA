@@ -1,19 +1,22 @@
 class Solution {
 public:
+    int chori(vector<int>&nums, int n, int i, int free, vector<vector<int>> &dp){
+        if(i==n){
+            return 0;
+        }
+        if(dp[i][free]!=-1){
+            return dp[i][free];
+        }
+        if(free==0){
+            return dp[i][free] = chori(nums,n,i+1,1,dp);
+        }
+            int take= nums[i] + chori(nums,n,i+1,0,dp);
+            int nottake= chori(nums,n,i+1,1,dp);
+            return dp[i][free] = max(take,nottake);
+    }
     int rob(vector<int>& nums) {
         int n=nums.size();
-        if(n == 1){
-            return nums[0];
-        }
-        vector<int>dp(n, 0);
-        dp[0] = nums[0];
-        dp[1] = max(nums[0], nums[1]);
-
-        for(int i=2;i<n;i++) {
-            int take=nums[i] + dp[i-2];
-            int notTake = dp[i-1];
-            dp[i] = max(take, notTake);
-        }
-        return dp[n-1];
+        vector<vector<int>> dp(n, vector<int>(2, -1));
+        return chori(nums,n,0,1,dp);
     }
 };

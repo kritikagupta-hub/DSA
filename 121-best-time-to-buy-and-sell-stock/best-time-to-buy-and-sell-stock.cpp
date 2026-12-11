@@ -4,20 +4,20 @@ public:
         if(i==n){
             return 0;
         }
-        if(k==0){
+        if(k==0){  //doing nothig k==0
             return 0;
         }
         if(dp[i][k] != -1){
             return dp[i][k];
         }
-        if(k==2){
-            int c1= func(prices, n, i+1,1,dp) - prices[i];
-            int c2= func(prices, n, i+1,2,dp);
-            return dp[i][k] = max(c1,c2);
+        if(k==2){ // buy at k==2 and sell at k==1
+            int buy= func(prices, n, i+1,1,dp) - prices[i];
+            int skip= func(prices, n, i+1,2,dp);
+            return dp[i][k] = max(buy,skip);
         }else{
-            int c1= func(prices, n, i+1,0,dp) + prices[i];
-            int c2= func(prices, n,i+1,1,dp);
-            return dp[i][k] = max(c1,c2);
+            int sell= func(prices, n, i+1,0,dp) + prices[i];
+            int skip= func(prices, n,i+1,1,dp);
+            return dp[i][k] = max(sell,skip);
         }
     }
     int maxProfit(vector<int>& prices) {
